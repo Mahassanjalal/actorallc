@@ -10,7 +10,27 @@ import { HeroObject } from "@/components/visuals/HeroObject";
 import { WorkCard } from "@/components/cards/WorkCard";
 import { InsightCard } from "@/components/cards/InsightCard";
 import { ServiceExplorer } from "@/components/sections/ServiceExplorer";
+import { AgentRun } from "@/components/sections/AgentRun";
+import { ScopeAgent } from "@/components/sections/ScopeAgent";
 import { Mark } from "@/components/visuals/Mark";
+
+const agentPrinciples = [
+  {
+    index: "01",
+    title: "Bounded autonomy",
+    body: "Every agent gets a written job description: what it may decide alone, what needs approval, and exactly how it hands off.",
+  },
+  {
+    index: "02",
+    title: "Evaluated, not assumed",
+    body: "We build an evaluation set before we scale anything. Quality is measured against real cases, never a demo transcript.",
+  },
+  {
+    index: "03",
+    title: "A person where it matters",
+    body: "Consequential actions route to a human with the context attached. The audit trail shows what happened and why.",
+  },
+];
 
 const principles = [
   {
@@ -44,7 +64,7 @@ export function Home() {
           <div className="lg:col-span-7">
             <p className="fade-up label">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-ember" />
-              Software & Technology — {site.austin.locality}, {site.austin.region}
+              AI & Software Studio — {site.austin.locality}, {site.austin.region}
             </p>
 
             <h1
@@ -83,7 +103,7 @@ export function Home() {
               <div>
                 <dt className="label text-faint">Practice</dt>
                 <dd className="mt-2 text-sm text-bone">
-                  Custom Software, Web Apps, Enterprise Solutions
+                  AI Agents, Custom Software, Enterprise Systems
                 </dd>
               </div>
               <div className="col-span-2 sm:col-span-1">
@@ -118,12 +138,12 @@ export function Home() {
 
       <Marquee
         items={[
+          "AI & Agentic Systems",
           "Custom Software Development",
           "Web Applications",
           "Enterprise Solutions",
           "Digital Transformation",
-          "API Development",
-          "Cloud Infrastructure",
+          "Evaluation & Guardrails",
         ]}
       />
 
@@ -203,7 +223,7 @@ export function Home() {
             eyebrow="What we do"
             title={
               <>
-                Four disciplines,
+                Five disciplines,
                 <br />
                 one <span className="serif-accent">integrated</span> practice.
               </>
@@ -218,6 +238,62 @@ export function Home() {
         </div>
       </section>
 
+      {/* -------------------------------------------------------- agentic ai */}
+      <section className="section border-t border-line" aria-labelledby="agents-heading">
+        <div className="container-page">
+          <SectionHeading
+            id="agents-heading"
+            index="04"
+            eyebrow="Agentic delivery"
+            title={
+              <>
+                Agents that do the <span className="serif-accent">work</span>.
+              </>
+            }
+            intro="We design AI agents with a job, a boundary and an audit trail — then wire them into the systems your team already uses. Autonomy where it is safe, a person where it matters."
+            action={{ label: "AI & agentic systems", href: "/services#ai-agents" }}
+          />
+
+          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              {agentPrinciples.map((principle, index) => (
+                <Reveal key={principle.title} delay={index * 70}>
+                  <div className="border-t border-line py-6 first:border-t-0 first:pt-0">
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-ember">
+                        {principle.index}
+                      </span>
+                      <h3 className="text-lg tracking-[-0.02em] text-bone">
+                        {principle.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 max-w-md pl-8 text-[13px] leading-relaxed text-muted">
+                      {principle.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+              <Reveal delay={220}>
+                <Button to="/services#ai-agents" variant="secondary" size="md" className="mt-7" showArrow>
+                  Explore agentic systems
+                </Button>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-7">
+              <Reveal delay={80}>
+                <AgentRun />
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- scope agent */}
+      <section className="section border-t border-line" aria-labelledby="scope-agent-heading">
+        <ScopeAgent />
+      </section>
+
       {/* ----------------------------------------------------------- process */}
       <section className="section border-t border-line" aria-labelledby="process-heading">
         <div className="container-page grid gap-12 lg:grid-cols-12">
@@ -226,7 +302,7 @@ export function Home() {
               <Reveal>
                 <p className="label">
                   <span className="font-mono text-ember" aria-hidden="true">
-                    04
+                    06
                   </span>
                   How we work
                 </p>
@@ -291,7 +367,7 @@ export function Home() {
           <div className="container-page">
             <SectionHeading
               id="insights-heading"
-              index="05"
+              index="07"
               eyebrow="Insights"
               title={
                 <>

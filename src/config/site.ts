@@ -75,18 +75,18 @@ export const site = {
   legalName: "Actora LLC",
   wordmark: "ACTORA",
   tagline:
-    "A software and technology company in Austin, Texas.", // PLACEHOLDER positioning
+    "An AI and software studio in Austin, Texas.", // PLACEHOLDER positioning
   description:
-    "Actora LLC is a software and technology company in Austin, Texas, building custom software solutions, digital products and enterprise platforms.",
+    "Actora LLC is an AI and software studio in Austin, Texas, building agentic AI systems, custom software, digital products and enterprise platforms for B2B and consumer businesses.",
   headline: {
     lead: "We build what",
     serif: "comes next",
     tail: ".",
   },
   heroSupport:
-    "Actora is a software and technology company in Austin, Texas. We build custom software, digital products, and enterprise platforms for businesses that intend to lead.",
+    "Actora is an AI and software studio in Austin, Texas. We design agentic systems, custom software and intelligent products for B2B platforms and consumer businesses that intend to lead.",
   statement:
-    "Most software fades into the background. We build the kind that transforms how businesses operate — engineered, scalable, and impossible to mistake for anyone else's.",
+    "Most software fades into the background. We build the kind that changes how a business operates — AI agents that take real work off your team, and software that is engineered, evaluated and impossible to mistake for anyone else's.",
   austin: {
     locality: "Austin",
     region: "TX",
@@ -283,6 +283,33 @@ export const services: ServiceConfig[] = [
     technologies: ["Cloud Migration", "Process Automation", "Data Analytics", "AI/ML Integration"],
     placeholder: true,
   },
+  {
+    slug: "ai-agents",
+    index: "05",
+    title: "AI & Agentic Systems",
+    summary:
+      "AI agents and automations that take real work off your team — with defined limits, an evaluation set and a human in the loop.",
+    description: [
+      "We design and ship AI systems that do work rather than just answer questions: agents that read documents, triage requests, update systems of record and hand exceptions to a person with the context already attached.",
+      "Every engagement starts with the decision boundaries and an evaluation set. Model choice follows the job — not the other way round — and every agent is instrumented so quality and cost are visible in production.",
+    ],
+    outcomes: [
+      "Hours of manual work returned to your team each week",
+      "An agent with written limits, approvals and an audit trail",
+      "Evaluation and monitoring so quality is measured, not assumed",
+    ],
+    deliverables: [
+      "Workflow mapping and decision-boundary design",
+      "Agent implementation with controlled tool access",
+      "Human-in-the-loop review and escalation flows",
+      "Evaluation suite, monitoring and cost controls",
+      "Runbook, training and handover",
+    ],
+    idealFor:
+      "Teams with high-volume, rule-bounded work — or a product that should reason over its own data.",
+    technologies: ["LLM APIs", "RAG", "Tool Calling", "Evaluation", "Python", "TypeScript"],
+    placeholder: true,
+  },
 ];
 
 export const process: ProcessStep[] = [
@@ -321,6 +348,34 @@ export const process: ProcessStep[] = [
     description:
       "We deploy to production, train your team, and provide ongoing support. We ensure a smooth transition and monitor performance after launch.",
     points: ["Production deployment and monitoring", "Team training and handover", "Post-launch support and maintenance"],
+  },
+];
+
+/** Steps shown in the illustrative agent-run demo on the homepage. */
+export const agentDemo = [
+  {
+    index: "01",
+    title: "Read the brief",
+    detail:
+      "Extracts the goal, the constraints and what is genuinely missing from the request.",
+  },
+  {
+    index: "02",
+    title: "Assemble context",
+    detail:
+      "Pulls the relevant code, docs and prior decisions into a bounded working set.",
+  },
+  {
+    index: "03",
+    title: "Plan and build",
+    detail:
+      "Drafts a plan, makes the change and runs the checks before anyone looks at it.",
+  },
+  {
+    index: "04",
+    title: "Human review",
+    detail:
+      "Consequential changes need a person; the agent reports exactly what it did and why.",
   },
 ];
 

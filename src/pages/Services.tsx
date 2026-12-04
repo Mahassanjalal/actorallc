@@ -18,7 +18,7 @@ export function Services() {
             <span className="serif-accent">real problems</span>.
           </>
         }
-        intro="Four disciplines, delivered as one engagement. We scope around your business needs, not a menu of technical deliverables."
+        intro="Five disciplines, delivered as one engagement — including AI agents with defined limits and a human in the loop. We scope around your business needs, not a menu of technical deliverables."
         meta={
           <ul className="flex flex-wrap gap-2">
             {services.map((service) => (
@@ -178,7 +178,8 @@ export function Services() {
 
           <div className="mt-12 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-sm leading-relaxed text-muted">
-              Not sure which of these you need? Start with the brief. We will
+              Not sure which of these you need? Try the scope agent on the
+              homepage for a directional read, or start with the brief. We will
               tell you what we think the real work is — even if that is less than
               you expected.
             </p>
