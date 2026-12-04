@@ -8,6 +8,7 @@ import {
   type ScopeQuestion,
   type ScopeQuestionId,
 } from "@/lib/scope";
+import { services } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -88,6 +89,15 @@ export function ScopeAgent() {
   };
 
   const current = scopeQuestions[step];
+
+  // Carry the three answers into the brief so the form opens prefilled with
+  // the recommended practice and a draft description.
+  const briefParams = new URLSearchParams({ service: recommendation?.serviceSlug ?? services[0].slug });
+  for (const question of scopeQuestions) {
+    const chosen = answers[question.id];
+    if (chosen) briefParams.set(question.id, chosen);
+  }
+  const briefHref = `/start-a-project?${briefParams.toString()}`;
 
   return (
     <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -280,7 +290,7 @@ export function ScopeAgent() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Button to="/start-a-project" size="md" showArrow>
+                  <Button to={briefHref} size="md" showArrow>
                     Send this as a brief
                   </Button>
                   <Button variant="secondary" size="md" onClick={reset}>

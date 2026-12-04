@@ -22,6 +22,7 @@ import {
   TextField,
 } from "@/components/forms/Fields";
 import { focusFirstError, useInquiry } from "@/components/forms/useInquiry";
+import { scopeBriefDraft } from "@/lib/scope";
 
 const steps = [
   { label: "Project", fields: ["projectType", "budget", "timeline"] as const },
@@ -30,6 +31,11 @@ const steps = [
 ];
 
 const servicePrefill: Record<string, string> = {
+  "custom-software": "Digital product",
+  "web-applications": "Website or platform",
+  "enterprise-solutions": "Digital product",
+  "digital-transformation": "Something else",
+  "ai-agents": "Something else",
   "brand-identity": "Brand & identity",
   "digital-product": "Digital product",
   "web-platforms": "Website or platform",
@@ -53,6 +59,14 @@ export function ProjectInquiryForm({ className }: { className?: string }) {
   const [values, setValues] = useState<InquiryFields>({
     ...emptyInquiry,
     projectType: servicePrefill[requestedService] ?? "",
+    message: scopeBriefDraft(
+      {
+        build: searchParams.get("build") ?? undefined,
+        friction: searchParams.get("friction") ?? undefined,
+        clock: searchParams.get("clock") ?? undefined,
+      },
+      requestedService || undefined,
+    ),
   });
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<FieldErrors>({});
