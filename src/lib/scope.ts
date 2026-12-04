@@ -205,6 +205,47 @@ const movesByFriction: Record<string, string[]> = {
 const NOTE =
   "A directional read from three answers — not a proposal. The brief and a short conversation decide the real shape.";
 
+export interface ScopeSelection {
+  build?: string;
+  friction?: string;
+  clock?: string;
+}
+
+/**
+ * Turns the three answers carried in the URL into a draft brief, so the
+ * start-a-project form opens with the recommended practice already chosen.
+ * Unknown or missing values are ignored rather than guessed.
+ */
+export function scopeBriefDraft(
+  selection: ScopeSelection,
+  serviceSlug?: string,
+): string {
+  const lines: string[] = [];
+
+  for (const question of scopeQuestions) {
+    const chosen = selection[question.id];
+    if (!chosen) continue;
+    const option = question.options.find((entry) => entry.id === chosen);
+    if (!option) continue;
+    lines.push(`- ${question.prompt} ${option.label}`);
+  }
+
+  if (lines.length === 0) return "";
+
+  const practice = serviceSlug
+    ? services.find((entry) => entry.slug === serviceSlug)?.title
+    : undefined;
+
+  return [
+    "Scoped with the on-page scope agent:",
+    ...lines,
+    "",
+    practice
+      ? `Recommended practice: ${practice}. We would like to talk through the next step.`
+      : "We would like to talk through the next step.",
+  ].join("\n");
+}
+
 export function recommendScope(answers: ScopeAnswers): ScopeRecommendation {
   const plan = buildPlans[answers.build] ?? buildPlans.unsure;
   const service = services.find((entry) => entry.slug === plan.slug);
