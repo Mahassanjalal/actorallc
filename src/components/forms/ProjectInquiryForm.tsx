@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { site, hasInquiryEndpoint } from "@/config/site";
@@ -55,24 +55,40 @@ function pickErrors(
 
 export function ProjectInquiryForm({ className }: { className?: string }) {
   const [searchParams] = useSearchParams();
-  const requestedService = searchParams.get("service") ?? "";
-  const [values, setValues] = useState<InquiryFields>({
-    ...emptyInquiry,
-    projectType: servicePrefill[requestedService] ?? "",
-    message: scopeBriefDraft(
+  const [values, setValues] = useState<InquiryFields>(emptyInquiry);
+  const [step, setStep] = useState(0);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const { status, errorMessage, submit, honeypot, setHoneypot } =
+    useInquiry("project");
+
+  // The prefilled brief is applied just after hydration. Reading the query in
+  // the initial state produced markup that disagreed with the prerendered HTML,
+  // and React keeps the server's form state (an unchecked project type).
+  useEffect(() => {
+    const requestedService = searchParams.get("service") ?? "";
+    const projectType = servicePrefill[requestedService] ?? "";
+    const message = scopeBriefDraft(
       {
         build: searchParams.get("build") ?? undefined,
         friction: searchParams.get("friction") ?? undefined,
         clock: searchParams.get("clock") ?? undefined,
       },
       requestedService || undefined,
-    ),
-  });
-  const [step, setStep] = useState(0);
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const { status, errorMessage, submit, honeypot, setHoneypot } =
-    useInquiry("project");
+    );
+
+    if (!projectType && !message) return;
+
+    const timer = window.setTimeout(() => {
+      setValues((current) => ({
+        ...current,
+        projectType: current.projectType || projectType,
+        message: current.message || message,
+      }));
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [searchParams]);
 
   const update = <K extends keyof InquiryFields>(field: K, value: InquiryFields[K]) => {
     setValues((current) => ({ ...current, [field]: value }));

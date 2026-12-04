@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -30,11 +30,13 @@ describe("ProjectInquiryForm", () => {
     mockedSubmit.mockReset();
   });
 
-  it("prefills the project type from the requested service", () => {
+  it("prefills the project type from the requested service", async () => {
     renderWizard();
-    expect(
-      screen.getByRole("radio", { name: /Brand & identity/ }),
-    ).toBeChecked();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("radio", { name: /Brand & identity/ }),
+      ).toBeChecked(),
+    );
   });
 
   it("blocks progress until required fields on the current step are valid", async () => {
